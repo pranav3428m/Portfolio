@@ -98,7 +98,9 @@ export function ContactSection() {
   const [name, setName] = useState('');
   const [email, setEmail] = useState('');
   const [message, setMessage] = useState('');
-  const [submitted, setSubmitted] = useState(false);
+  const [status, setStatus] = useState<'idle' | 'sending' | 'sent' | 'error'>('idle');
+  const [statusMessage, setStatusMessage] = useState('');
+  const [fallbackMailto, setFallbackMailto] = useState('');
 
   const handleCopyEmail = async () => {
     try {
@@ -110,12 +112,71 @@ export function ContactSection() {
     window.setTimeout(() => setCopiedEmail(false), 2000);
   };
 
-  const handleSubmit = (e: FormEvent<HTMLFormElement>) => {
+  const handleSubmit = async (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
-    setSubmitted(true);
-    setName('');
-    setEmail('');
-    setMessage('');
+    const trimmedName = name.trim();
+    const trimmedEmail = email.trim();
+    const trimmedMessage = message.trim();
+
+    if (!trimmedName || !trimmedEmail || !trimmedMessage) return;
+
+    setStatus('sending');
+    setStatusMessage('');
+
+    const mailtoHref = `mailto:pranavsreejith12@gmail.com?subject=${encodeURIComponent(
+      `Portfolio message from ${trimmedName}`
+    )}&body=${encodeURIComponent(
+      `Name: ${trimmedName}\nEmail: ${trimmedEmail}\n\n${trimmedMessage}`
+    )}`;
+    setFallbackMailto(mailtoHref);
+
+    try {
+      const response = await fetch('https://formsubmit.co/ajax/pranavsreejith12@gmail.com', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          Accept: 'application/json',
+        },
+        body: JSON.stringify({
+          name: trimmedName,
+          email: trimmedEmail,
+          message: trimmedMessage,
+          _subject: `Portfolio Contact: ${trimmedName}`,
+          _replyto: trimmedEmail,
+          _template: 'table',
+        }),
+      });
+
+      const data = (await response.json().catch(() => null)) as {
+        success?: string | boolean;
+        message?: string;
+      } | null;
+
+      const isSuccess =
+        response.ok &&
+        (data?.success === true || data?.success === 'true' || !data?.message?.toLowerCase().includes('error'));
+
+      if (!isSuccess) {
+        throw new Error(data?.message || 'Unable to send message right now.');
+      }
+
+      setStatus('sent');
+      if (data?.message && data.message.toLowerCase().includes('activate')) {
+        setStatusMessage(
+          'Activation email sent to pranavsreejith12@gmail.com — click the link in your inbox once to activate delivery for all future messages.'
+        );
+      } else {
+        setStatusMessage('Message sent directly to pranavsreejith12@gmail.com.');
+      }
+      setName('');
+      setEmail('');
+      setMessage('');
+    } catch {
+      setStatus('error');
+      setStatusMessage(
+        'Could not reach the mail service from this browser. You can send it directly via your email app.'
+      );
+    }
   };
 
   return (
@@ -187,11 +248,12 @@ export function ContactSection() {
                 <span className="font-label text-label-md text-on-surface-variant">Your Name</span>
                 <input
                   type="text"
+                  name="name"
                   required
                   value={name}
                   onChange={(e) => {
                     setName(e.target.value);
-                    if (submitted) setSubmitted(false);
+                    if (status === 'sent' || status === 'error') setStatus('idle');
                   }}
                   placeholder="Enter your name"
                   className="w-full px-gutter-md py-3 rounded bg-surface-container-lowest text-on-surface placeholder:text-outline border border-outline-variant focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none transition-colors duration-state-change ease-state-change"
@@ -211,11 +273,12 @@ export function ContactSection() {
                   </span>
                   <input
                     type="email"
+                    name="email"
                     required
                     value={email}
                     onChange={(e) => {
                       setEmail(e.target.value);
-                      if (submitted) setSubmitted(false);
+                      if (status === 'sent' || status === 'error') setStatus('idle');
                     }}
                     placeholder="you@domain.com"
                     inputMode="email"
@@ -229,11 +292,12 @@ export function ContactSection() {
               <span className="font-label text-label-md text-on-surface-variant">Message</span>
               <textarea
                 rows={4}
+                name="message"
                 required
                 value={message}
                 onChange={(e) => {
                   setMessage(e.target.value);
-                  if (submitted) setSubmitted(false);
+                  if (status === 'sent' || status === 'error') setStatus('idle');
                 }}
                 placeholder="Write your message here..."
                 className="w-full px-gutter-md py-3 rounded bg-surface-container-lowest text-on-surface placeholder:text-outline border border-outline-variant focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none transition-colors duration-state-change ease-state-change"
@@ -241,19 +305,35 @@ export function ContactSection() {
             </label>
 
             <div className="flex flex-wrap items-center justify-between gap-gutter-md">
-              {submitted && (
-                <p className="font-body text-body-sm text-primary" role="status" aria-live="polite">
-                  Message prepared. You can also reach me directly at {PORTFOLIO_PROFILE.email}.
+              {status === 'sent' && (
+                <p className="font-body text-body-sm text-primary max-w-md" role="status" aria-live="polite">
+                  {statusMessage}
                 </p>
+              )}
+              {status === 'error' && (
+                <div className="flex flex-wrap items-center gap-gutter-sm max-w-md" role="alert">
+                  <p className="font-body text-body-sm text-error">{statusMessage}</p>
+                  {fallbackMailto && (
+                    <a
+                      href={fallbackMailto}
+                      className="font-label text-label-md text-primary underline hover:text-primary-container whitespace-nowrap"
+                    >
+                      Open Email App
+                    </a>
+                  )}
+                </div>
               )}
               <button
                 type="submit"
-                className="ml-auto inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-3 rounded bg-primary text-on-primary hover:bg-primary-container hover:text-on-primary-container focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary transition-colors duration-state-change ease-state-change whitespace-nowrap shrink-0 cursor-pointer"
+                disabled={status === 'sending'}
+                className="ml-auto inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-3 rounded bg-primary text-on-primary hover:bg-primary-container hover:text-on-primary-container focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary transition-colors duration-state-change ease-state-change whitespace-nowrap shrink-0 cursor-pointer disabled:opacity-60 disabled:cursor-not-allowed"
               >
                 <span className="material-symbols-outlined text-title-md" aria-hidden="true">
-                  send
+                  {status === 'sending' ? 'hourglass_top' : 'send'}
                 </span>
-                <span className="font-label text-label-lg">Send Message</span>
+                <span className="font-label text-label-lg">
+                  {status === 'sending' ? 'Sending...' : 'Send Message'}
+                </span>
               </button>
             </div>
           </form>
