@@ -4,6 +4,7 @@ import {
   NAV_LINKS,
   type CertificateItem,
 } from '../data/portfolio';
+import { PdfCanvasViewer } from './PdfCanvasViewer';
 import { SafeImage } from './SafeImage';
 
 interface CertificateModalProps {
@@ -34,10 +35,10 @@ export function CertificateModal({ cert, onClose }: CertificateModalProps) {
       }}
       aria-labelledby="cert-modal-title"
       aria-describedby="cert-modal-desc"
-      className="m-auto w-[calc(100%-2rem)] max-w-2xl rounded-lg bg-surface-container-low text-on-surface border border-outline-variant p-0 backdrop:bg-surface-container-lowest/80 backdrop:backdrop-blur-md"
+      className="m-auto w-[calc(100%-2rem)] max-w-3xl rounded-lg bg-surface-container-low text-on-surface border border-outline-variant p-0 backdrop:bg-surface-container-lowest/80 backdrop:backdrop-blur-md"
     >
       <header className="flex items-start justify-between gap-gutter-md p-gutter-lg border-b border-outline-variant">
-        <div className="flex flex-col gap-gutter-xs">
+        <div className="flex flex-col gap-gutter-xs min-w-0">
           <h2 id="cert-modal-title" className="font-headline text-title-lg text-on-surface">
             {cert?.modalTitle || 'Certificate Preview'}
           </h2>
@@ -59,22 +60,43 @@ export function CertificateModal({ cert, onClose }: CertificateModalProps) {
 
       <div className="p-gutter-lg flex flex-col gap-gutter-md">
         <div className="rounded-md overflow-hidden border border-outline-variant bg-surface-container-lowest">
-          {cert && (
-            <SafeImage
-              key={cert.id}
-              src={cert.imageUrl}
-              alt={`${cert.modalTitle} preview`}
-              className="w-full h-72 object-contain bg-surface-container-lowest"
-              fallbackIcon="verified"
-              fallbackLabel={cert.modalTitle}
-            />
-          )}
+          {cert &&
+            (cert.pdfUrl ? (
+              <PdfCanvasViewer
+                key={`${cert.id}-pdf`}
+                pdfUrl={cert.pdfUrl}
+                title={cert.modalTitle}
+                fallbackImageUrl={cert.imageUrl}
+                defaultRotation={cert.pdfRotation ?? 0}
+              />
+            ) : (
+              <SafeImage
+                key={`${cert.id}-img`}
+                src={cert.imageUrl}
+                alt={`${cert.modalTitle} preview`}
+                className="w-full h-80 object-contain bg-surface-container-lowest"
+                fallbackIcon="verified"
+                fallbackLabel={cert.modalTitle}
+              />
+            ))}
         </div>
         {cert?.meta && <p className="font-body text-body-md text-on-surface">{cert.meta}</p>}
         {cert?.verify && <p className="font-mono text-mono-sm text-outline">{cert.verify}</p>}
       </div>
 
-      <footer className="flex items-center justify-end gap-gutter-sm p-gutter-lg border-t border-outline-variant">
+      <footer className="flex flex-wrap items-center justify-end gap-gutter-sm p-gutter-lg border-t border-outline-variant">
+        {cert?.pdfUrl && (
+          <a
+            href={cert.pdfUrl}
+            download={cert.pdfFilename || true}
+            className="inline-flex items-center gap-gutter-xs px-gutter-md py-2 rounded bg-primary text-on-primary hover:bg-primary-container hover:text-on-primary-container transition-colors duration-state-change ease-state-change whitespace-nowrap"
+          >
+            <span className="material-symbols-outlined text-title-md" aria-hidden="true">
+              download
+            </span>
+            <span className="font-label text-label-lg">Download PDF</span>
+          </a>
+        )}
         <button
           type="button"
           onClick={onClose}

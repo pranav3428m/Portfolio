@@ -15,6 +15,9 @@ export interface CertificateItem {
   badgeMono?: boolean;
   imageUrl: string;
   imageAlt: string;
+  pdfUrl?: string;
+  pdfFilename?: string;
+  pdfRotation?: number;
 }
 
 export type SkillCategoryKey = 'all' | 'programming' | 'ai' | 'robotics';
@@ -215,6 +218,8 @@ export const CERTIFICATIONS: CertificateItem[] = [
     imageUrl:
       'https://lh3.googleusercontent.com/aida/ALJJyrBoI-htHCaYt4a0iDudbIYw-VouWcrG3W-q4d9be5KDssmKWMx2N0wr7Sl-G9alB8ySdIRO0hHnRpJliyu7LZZm8y_apUjdOOj45FKJ92qR8-tcbJXvsXixb8cv3TOPTk4cyDgLeumxXYmEzZ4Mxh9ukgnyQ5P7OQf7U3Aj1nycJ5B4OONB7Z-2P2K18biOCn6-vA3Jw4FwV0TEZDw_V3VQ-qFgCFUEDa7dInEZLs_h8RzJIp1Cyg',
     imageAlt: 'NPTEL Introduction to Machine Learning certificate',
+    pdfUrl: '/assets/aistudio/NOC26CS119S155300625_9698a274.pdf',
+    pdfFilename: 'NPTEL_Introduction_to_Machine_Learning.pdf',
   },
   {
     id: 'kerala-cyber',
@@ -232,6 +237,8 @@ export const CERTIFICATIONS: CertificateItem[] = [
     imageUrl:
       'https://lh3.googleusercontent.com/aida/ALJJyrBu9JfnJlodht5S3RPuJ_ovWHTdmWkOn8a2ZgxhE0LiFQH0pWPuDzpv-Ia58pZtz1YHnfqPhkmOjHpJbL0tziT2yA0cFAhzSPg3BZ-5vntzOVGGeWqBrr54C-FRvGmKQhI2Ww6ExWCc5xEZHpy6H3JS2E_5-9AFq3vi4prtmEZjdxzEpA-OQHHEeDSwLXZWHtRH-paXiD3Vg9DvsxLceao8wWy-Wa4SbD0CLOtUoEXqBTNKgSc5S8DfAA_lvTUz5Egk6aSg',
     imageAlt: 'Kerala Police Cyber First Responder certificate',
+    pdfUrl: '/assets/aistudio/Cyber_First_Responder_4f6c21a7.pdf',
+    pdfFilename: 'Kerala_Cyber_First_Responder_Certificate.pdf',
   },
   {
     id: 'ieee-english',
@@ -250,6 +257,8 @@ export const CERTIFICATIONS: CertificateItem[] = [
     imageUrl:
       'https://lh3.googleusercontent.com/aida/ALJJyrD1zKoiVfU5aH-ouNGZSQvy543uIiBBEm2oh6CEJ4tyqgu9uGCklewTYO2rWNGA4VXimLNefV__iNFctupJlp-1rJOGP7UrRG6zi_ifvG2H-bUElUKQ-BPtQctXN_GGr_ulmriIRolcfKFYYRdVU9BcUrjyGrFV8rl1jA-bGvdUnNxhv6e7qkldy046B949W-20b4-VcRi6-_1JJoFnAYNiIxp5RnWDeXoADavj8VGFPYFP5aSWtK1DWKRt',
     imageAlt: 'IEEE English for Technical Professionals certificate',
+    pdfUrl: '/assets/aistudio/Meridian_Global_2010.1_bf6003f0.pdf',
+    pdfFilename: 'IEEE_English_for_Technical_Professionals.pdf',
   },
   {
     id: 'time-management',
@@ -268,6 +277,8 @@ export const CERTIFICATIONS: CertificateItem[] = [
     imageUrl:
       'https://lh3.googleusercontent.com/aida/ALJJyrDC7KI-iBrP34HoqYiWVQjZBVmcIfFsyYk10MzMyR8Al1ihhijtPue6njIgT-nwRQpL6vPOsYPPQ6A7T8FPkt_nmao9Qx8KR0yCDd8ozz1RMAf1q9mNVe6FBSxv1ih536XQdY4BCwumBKsafDMcS343MdGD4NxGeO8dz3VNWFk4E-v77Q2MTutNmRIfNb_MsUtfZJZnJtqES6UqbUgQtpD2tLqEsumSoa3Ya-LWgt8i_05QRFQj-EnjdljL9pNc',
     imageAlt: 'Tech Mahindra Foundation Time Management certificate',
+    pdfUrl: '/assets/aistudio/U2508070_1285445628_f20c8418.pdf',
+    pdfFilename: 'Time_Management_Maximizing_Productivity.pdf',
   },
   {
     id: 'ieee-java',
@@ -286,6 +297,9 @@ export const CERTIFICATIONS: CertificateItem[] = [
     imageUrl:
       'https://lh3.googleusercontent.com/aida/ALJJyrAaEq7cteSLbFjFVUcYSr0VRzgJnt4vEUm_m6-nKg7n-dSYtlY0-bzg71Nepqag1Trib3-KVn8qukMjcL8OZKtj-cXe4ks1mo6fKPQGiWgmiXxskknUVZt2OQEOzRyhNzuk1UaEqQdBSoawZuGZVXWdRnTZvSNZo_FTdWyMjSeWZgl1IKr7bs2T92QcwuAPIDCN_m14v8deBmeHJfclm0grYZ3gw8L_S2d5xrVohuwSKJzz1YsW0Ao',
     imageAlt: 'IEEE SB CE Kallooppara Introduction to Java certificate',
+    pdfUrl: '/assets/aistudio/gs_aedb0659.pdf',
+    pdfFilename: 'IEEE_Introduction_to_Java.pdf',
+    pdfRotation: 90,
   },
 ];
 

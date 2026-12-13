@@ -1,4 +1,5 @@
 import { ACHIEVEMENT_CTF, CERTIFICATIONS, type CertificateItem } from '../data/portfolio';
+import { PdfThumbnail } from './PdfThumbnail';
 import { SafeImage } from './SafeImage';
 
 interface PreviewProps {
@@ -88,13 +89,24 @@ export function CertificationsSection({ onPreviewCert }: PreviewProps) {
                   aria-label={`Preview ${cert.title} certificate`}
                   className="rounded overflow-hidden border border-outline-variant bg-surface-container-lowest block w-full text-left focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary cursor-pointer"
                 >
-                  <SafeImage
-                    src={cert.imageUrl}
-                    alt={cert.imageAlt}
-                    className="w-full h-36 object-cover object-top"
-                    fallbackIcon="verified"
-                    fallbackLabel={cert.title}
-                  />
+                  {cert.pdfUrl ? (
+                    <PdfThumbnail
+                      pdfUrl={cert.pdfUrl}
+                      alt={cert.imageAlt}
+                      fallbackImageUrl={cert.imageUrl}
+                      fallbackLabel={cert.title}
+                      rotation={cert.pdfRotation ?? 0}
+                      className="w-full h-36 object-cover object-top"
+                    />
+                  ) : (
+                    <SafeImage
+                      src={cert.imageUrl}
+                      alt={cert.imageAlt}
+                      className="w-full h-36 object-cover object-top"
+                      fallbackIcon="verified"
+                      fallbackLabel={cert.title}
+                    />
+                  )}
                 </button>
 
                 <header className="flex flex-col gap-gutter-xs">
