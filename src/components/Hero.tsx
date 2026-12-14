@@ -87,8 +87,8 @@ export function Hero({ onOpenCv }: HeroProps) {
             <div className="relative rounded-md overflow-hidden border border-outline-variant bg-surface-container-lowest">
               <SafeImage
                 src={PORTFOLIO_PROFILE.heroMeshUrl}
-                alt="Abstract geometric neural network and robotics wireframe visual"
-                className="w-full h-56 object-cover"
+                alt="Pranav Sreejith P AI and Data Science portfolio banner"
+                className="w-full h-auto block object-cover"
                 fallbackIcon="hub"
                 fallbackLabel="AI & Robotics Systems"
               />
@@ -97,8 +97,8 @@ export function Hero({ onOpenCv }: HeroProps) {
             <div className="flex items-center gap-gutter-md">
               <SafeImage
                 src={PORTFOLIO_PROFILE.avatarUrl}
-                alt="Pranav Sreejith P profile avatar"
-                className="w-16 h-16 rounded-full object-cover border border-outline-variant shrink-0"
+                alt="Pranav Sreejith P profile photo"
+                className="w-16 h-16 rounded-full object-cover object-top border border-outline-variant bg-white shrink-0"
                 fallbackIcon="person"
               />
               <div className="flex flex-col gap-gutter-xs min-w-0">

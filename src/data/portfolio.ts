@@ -54,10 +54,8 @@ export const PORTFOLIO_PROFILE = {
   focusAreas: 'AI Agents, ML & Robotics',
   academicBatch: '2025–2029 (8 Semesters)',
   email: 'Pranavsreejith12@gmail.com',
-  heroMeshUrl:
-    'https://lh3.googleusercontent.com/aida/ALJJyrBpIpfW_0wxeHijTlyT6qetNysQNssLDkXd_aMMURpgUSEbsHXHxQPs-QRPsHXOvoX_aTq4t9c4VlbIxh-hmPXNC_9-qiol1Q_JfYOgjtbPJr9DAKFR6rEN8lNOKgcQvqE_ZmCggCCBsQfRMgboIdLTjixQNWlRlPz8BOT3dKo1lM33cl0pvt6cvkssSR9G3n5--KTbiIji3pPlmLPIKVGZs4CBAyZqHnL_nLPm9J1dpSiZehBnN6foF70',
-  avatarUrl:
-    'https://lh3.googleusercontent.com/aida/ALJJyrA9BScxTdTC9t9jW8bmP3CUPq02w7GwY8WU4vX5JaJiQ0CKFbiCeRFZiLptKq5qTjSxjh9xMIGiRltir9hp1ijgX1yrUOwQh31i0CH5QZj9yb62o3nsh_kWq-mlYT8_KUobSdLXgFpShFqanmJQSJPEmh-FcXccFGU8O2BJmlHQ8rnzVUBNkMyA5m2DVv0C5b1uqW24z8N3tNmrfhY1BEu_HyDLAyEK1OrH4eTrU0nNlY8J_8Je',
+  heroMeshUrl: '/assets/aistudio/image_dc52406b.png',
+  avatarUrl: '/assets/aistudio/1784293886958_dc6872ea.png',
   socials: [
     {
       label: 'LinkedIn',
@@ -197,6 +195,8 @@ export const ACHIEVEMENT_CTF: CertificateItem = {
   imageUrl:
     'https://lh3.googleusercontent.com/aida/ALJJyrBM8vI2C__wUQzu_HMg_2ZsC4oTedWtVVhrudm_dtxnEMBbxd83LF0V8QirzkoK0narCuhjHLQcReCqwaM22plqG7koq0E7or6egXWA9AZyv-6usf1OJXEw_lx7ADAyUQszS8ipbY-SEz3wpK2MEb8iQDt8TJULEdSSDkiH63F1TkWPMwMixkKTQkU2X9qKUvIKxF3DXJnV2C38SPg95r7JSWmVnAfL2A32uevMQOXzzK2eBzEaKE4L5fohXNHYjw',
   imageAlt: 'SWI{F}TF Capture The Flag 3rd Place certificate preview',
+  pdfUrl: '/assets/aistudio/U2508070_1687740621_4a19fe62.pdf',
+  pdfFilename: 'SWIFTF_CTF_3rd_Place_Certificate.pdf',
 };
 
 export const CERTIFICATIONS: CertificateItem[] = [
